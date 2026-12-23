@@ -1,0 +1,16 @@
+.git
+.github
+.gitignore
+**/__pycache__
+**/*.pyc
+**/.pytest_cache
+**/node_modules
+**/dist
+gpustack/.venv
+gpustack/gpustack/ui
+gpustack/gpustack/help
+gpustack/gpustack/third_party/bin
+gpustack/docs
+gpustack/docs-i18n
+gpustack/tests
+build-work
