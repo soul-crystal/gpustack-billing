@@ -70,9 +70,17 @@ docker run -d --name gpustack-billing --restart unless-stopped \
   gpustack-billing:2.3.1-billing
 ```
 
-- 首次启动使用官方默认行为（bootstrap admin 密码请在启动参数中通过 `--bootstrap-password` 指定，或按官方文档初始化）。
-- 在纯 CPU/无 GPU 的服务器上验证计费控制台，可追加 `--disable-worker --gateway-mode disabled`。
+- 首次启动使用官方默认行为（bootstrap admin 用户名 `admin`，密码请在启动参数中通过 `--bootstrap-password` 指定，或按官方文档初始化）。
+- 在纯 CPU/无 GPU 的服务器上验证计费控制台，可追加 `--disable-worker --gateway-mode disabled`；此时官方入口只监听 API 端口 `30080`（以及代理/指标端口），需要把宿主机端口映射到 `30080`，例如：
+
+  ```bash
+  docker run --rm -p 18080:30080 \
+    gpustack-billing:2.3.1-billing \
+    --disable-worker --gateway-mode disabled --bootstrap-password 'ChangeMe!'
+  # 打开 http://<host>:18080/ ，默认管理员 admin
+  ```
 - 计费模块在启动时通过 `BillingPlugin.migrate()` 自动创建/升级独立的 `billing_*` 表（PostgreSQL / MySQL / SQLite 测试环境）；不会写入核心 `alembic_version`，也不会改核心 `SQLModel.metadata`。
+- 本机镜像基于官方 v2.3.1 全量底座（约 7.88 GB），保留内嵌 PostgreSQL、Higress、Prometheus/Grafana 与 GPU 运行时工具。
 
 ## GitHub Actions
 
